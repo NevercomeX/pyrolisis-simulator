@@ -28,7 +28,7 @@ PROFILE_GENERAL = "general"
 PROFILE_THESIS = "tesis"
 # Súbalo cada vez que cambie THESIS_GUI_OVERRIDES: una configuración guardada con el perfil de tesis y otra
 # versión (o sin versión) vuelve a recibir los valores del perfil al cargarse.
-THESIS_PROFILE_VERSION = 4
+THESIS_PROFILE_VERSION = 6
 THESIS_OIL_AT_SHUTDOWN_PCT = 60.56   # aceite medido al apagar (2,431 gal), % de la carga
 
 PROFILE_LABELS = {
@@ -109,7 +109,7 @@ THESIS_GUI_OVERRIDES = {
     # Finanzas
     "discount_rate": 14.0,
     "project_lifetime": 10,
-    "tax_rate": 25.0,
+    "tax_rate": 27.0,
     "inflation_rate": 4.0,
     # Datos de planta en lugar de la simulación (el ciclo real no se midió)
     "econ_batches_per_year": 216,           # 216 × 3,700 gal = 799,200 gal de lodo/año

@@ -358,9 +358,9 @@ class TestThesisEconomics(unittest.TestCase):
         p = THESIS_GUI_OVERRIDES
         reference = {
             # monto del lodo y EBITDA del año 1 derivados: −8.04 × 799,200 gal y EBITDA sin costo − 6,425,568
-            'purchase': (-6_425_568.00, 20_509_293.57, 74_966_113.64, 82.8, 1.25, 1.48, 4.74),
-            'free': (0.00, 26_934_861.57, 103_915_543.26, 107.06, 0.97, 1.11, 6.18),
-            'tipping': (15_984_000.00, 42_918_861.57, 175_929_049.77, 166.97, 0.61, 0.70, 9.77),
+            'purchase': (-6_425_568.00, 20_509_293.57, 72_711_244.55, 80.94, 1.28, 1.52, 4.63),
+            'free': (0.00, 26_934_861.57, 100_888_683.75, 104.55, 0.99, 1.14, 6.03),
+            'tipping': (15_984_000.00, 42_918_861.57, 170_981_816.24, 162.88, 0.63, 0.72, 9.53),
         }
         sludge_gal = thesis_sludge_gal_per_year(p)
         for scenario, (sludge_y1, ebitda, npv, irr, pb, pbd, pi) in reference.items():
@@ -375,11 +375,11 @@ class TestThesisEconomics(unittest.TestCase):
                 self.assertAlmostEqual(m['disc_payback'], pbd, delta=0.01)
                 self.assertAlmostEqual(m['pi'], pi, delta=0.01)
 
-    def test_thesis_breakeven_note_shows_28_86(self):
+    def test_thesis_breakeven_note_shows_28_79(self):
         from pyrolysis.gui.economics_panel import breakeven_note
         _, m = self._thesis_model()
         self.assertEqual(breakeven_note(m['breakeven_tipping']),
-                         "El proyecto mantiene VAN ≥ 0 mientras el lodo cueste menos de RD$ 28.86/gal.")
+                         "El proyecto mantiene VAN ≥ 0 mientras el lodo cueste menos de RD$ 28.79/gal.")
 
     def test_breakeven_note_by_sign(self):
         from pyrolysis.gui.economics_panel import breakeven_note
@@ -396,13 +396,12 @@ class TestThesisEconomics(unittest.TestCase):
         self.assertAlmostEqual(m['rev_flows'][1], 65_153_820.20, delta=10)
         self.assertAlmostEqual(m['opex_flows'][1], 38_218_958.63, delta=10)
         self.assertAlmostEqual(m['rev_flows'][1] - m['opex_flows'][1], 26_934_861.57, delta=10)
-        self.assertAlmostEqual(m['npv'], 103_915_543.27, delta=50)
-        self.assertAlmostEqual(m['irr'], 107.1, delta=0.05)
-        self.assertAlmostEqual(m['payback'], 0.97, delta=0.005)
-        self.assertAlmostEqual(m['disc_payback'], 1.11, delta=0.005)
-        self.assertAlmostEqual(m['pi'], 6.18, delta=0.005)
-        # La tesina reporta −28.86 RD$/gal; con impuestos en todo el tramo la bisección da lo mismo
-        self.assertAlmostEqual(m['breakeven_tipping'], -28.86, delta=0.01)
+        self.assertAlmostEqual(m['npv'], 100_888_683.75, delta=50)
+        self.assertAlmostEqual(m['irr'], 104.55, delta=0.05)
+        self.assertAlmostEqual(m['payback'], 0.99, delta=0.005)
+        self.assertAlmostEqual(m['disc_payback'], 1.14, delta=0.005)
+        self.assertAlmostEqual(m['pi'], 6.03, delta=0.005)
+        self.assertAlmostEqual(m['breakeven_tipping'], -28.79, delta=0.01)
 
 
 if __name__ == "__main__":
